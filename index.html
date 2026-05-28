@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaulta Security — WordPress Security for WooCommerce Stores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1c2e;
+    --navy-mid: #1a2f47;
+    --navy-light: #243d5c;
+    --cream: #f7f4ee;
+    --cream-dark: #ede9e0;
+    --amber: #c8873a;
+    --amber-light: #e8a556;
+    --slate: #8fa3b8;
+    --text: #1a2535;
+    --text-muted: #5a7080;
+    --white: #ffffff;
+    --green: #2d7d5a;
+    --red-soft: #c0392b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: rgba(247, 244, 238, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(15,28,46,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.4rem;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--amber); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--navy); }
+
+  .nav-cta {
+    background: var(--navy) !important;
+    color: var(--cream) !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 4px;
+    font-weight: 400 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--navy-mid) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 2.5rem 5rem;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,135,58,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(45,125,90,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    line-height: 1.15;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--amber-light);
+  }
+
+  .hero-body {
+    color: var(--slate);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--slate);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    border: 1px solid rgba(143,163,184,0.3);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--slate); color: var(--cream); }
+
+  /* HERO CARD */
+  .hero-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(143,163,184,0.15);
+    border-radius: 12px;
+    padding: 1.75rem;
+    position: relative;
+  }
+
+  .hero-card-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.25rem;
+  }
+
+  .finding {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(143,163,184,0.1);
+  }
+
+  .finding:last-child { border-bottom: none; padding-bottom: 0; }
+  .finding:first-of-type { padding-top: 0; }
+
+  .finding-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .dot-red { background: #e05252; }
+  .dot-amber { background: var(--amber); }
+  .dot-yellow { background: #d4a017; }
+
+  .finding-text {
+    font-size: 0.85rem;
+    color: var(--slate);
+    line-height: 1.5;
+  }
+
+  .finding-text strong {
+    display: block;
+    color: #c8d8e8;
+    font-weight: 400;
+    margin-bottom: 0.15rem;
+  }
+
+  .risk-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    margin-top: 0.3rem;
+  }
+
+  .badge-critical { background: rgba(224,82,82,0.15); color: #e05252; }
+  .badge-high { background: rgba(200,135,58,0.15); color: var(--amber-light); }
+  .badge-medium { background: rgba(212,160,23,0.15); color: #d4a017; }
+
+  /* SECTION BASE */
+  section { padding: 6rem 2.5rem; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.2;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+
+  h2 em { font-style: italic; }
+
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 3.5rem;
+  }
+
+  /* WHY SECTION */
+  .why { background: var(--white); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .why-card {
+    padding: 2rem;
+    border: 1px solid var(--cream-dark);
+    border-radius: 8px;
+    background: var(--cream);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .why-card:hover { border-color: rgba(200,135,58,0.4); transform: translateY(-2px); }
+
+  .why-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--navy);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .why-icon svg { width: 20px; height: 20px; stroke: var(--amber); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .why-card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+    font-weight: 400;
+  }
+
+  .why-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* WHAT WE AUDIT */
+  .audit { background: var(--cream); }
+
+  .audit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .audit-item {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 8px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .audit-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .audit-item:hover::before { transform: scaleX(1); }
+
+  .audit-number {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem;
+    color: var(--cream-dark);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+
+  .audit-item h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .audit-item p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--navy); }
+  .how h2 { color: var(--cream); }
+  .how .section-lead { color: var(--slate); }
+  .how .section-eyebrow { color: var(--amber); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 16.66%;
+    right: 16.66%;
+    height: 1px;
+    background: rgba(143,163,184,0.2);
+  }
+
+  .step { position: relative; }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,135,58,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.3rem;
+    color: var(--amber);
+    background: var(--navy);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+  }
+
+  .step p { font-size: 0.88rem; color: var(--slate); line-height: 1.65; }
+
+  .step-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 3px;
+    margin-bottom: 0.75rem;
+  }
+
+  .tag-free { background: rgba(45,125,90,0.2); color: #5ec99a; }
+  .tag-paid { background: rgba(200,135,58,0.2); color: var(--amber-light); }
+
+  /* SERVICES */
+  .services { background: var(--white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .service-card {
+    border: 1px solid var(--cream-dark);
+    border-radius: 8px;
+    padding: 2rem;
+    background: var(--cream);
+    position: relative;
+  }
+
+  .service-card.featured {
+    background: var(--navy);
+    border-color: rgba(200,135,58,0.3);
+  }
+
+  .service-card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .service-card.featured h3 { color: var(--cream); }
+
+  .service-price {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .service-card.featured .service-price { color: var(--slate); }
+
+  .service-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .service-list li {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .service-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-size: 0.75rem;
+  }
+
+  .service-card.featured .service-list li { color: var(--slate); }
+
+  /* TRUST */
+  .trust { background: var(--cream); }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .trust-points { display: flex; flex-direction: column; gap: 2rem; }
+
+  .trust-point { display: flex; gap: 1.25rem; align-items: flex-start; }
+
+  .trust-point-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.8rem;
+    color: var(--cream-dark);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 2rem;
+  }
+
+  .trust-point h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .trust-point p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+  .trust-right {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 2.5rem;
+  }
+
+  .trust-right-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(143,163,184,0.1);
+  }
+
+  .stat-row:last-child { border-bottom: none; }
+
+  .stat-label { font-size: 0.85rem; color: var(--slate); }
+  .stat-val {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.6rem;
+    color: var(--cream);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--amber);
+    padding: 5rem 2.5rem;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  .cta-section p {
+    color: rgba(15,28,46,0.7);
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .btn-dark {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.9rem 2.25rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-dark:hover { background: var(--navy-mid); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 3rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid rgba(143,163,184,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .footer-logo span { color: var(--amber); }
+
+  footer p {
+    font-size: 0.8rem;
+    color: var(--slate);
+  }
+
+  footer a {
+    color: var(--slate);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: var(--cream); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    nav ul { display: none; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .steps { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    .trust-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.25rem; }
+    .hero { padding: 6rem 1.25rem 3rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .hero-eyebrow { animation-delay: 0.1s; }
+  h1 { animation-delay: 0.25s; }
+  .hero-body { animation-delay: 0.4s; }
+  .hero-actions { animation-delay: 0.55s; }
+  .hero-card { animation-delay: 0.3s; opacity: 0; animation: fadeUp 0.7s ease 0.3s forwards; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Vaulta <span>Security</span></a>
+  <ul>
+    <li><a href="#audit">What We Check</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact" class="nav-cta">Get Your Free Audit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Vaulta Security · DMV Area</div>
+      <h1>Your store deserves someone <em>watching its back</em></h1>
+      <p class="hero-body">We run a free external security scan on your WooCommerce store and show you exactly what's exposed — in plain English, no IT background needed. No strings attached.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get Your Free Audit Report</a>
+        <a href="#how" class="btn-secondary">See How It Works</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Sample Audit Findings</div>
+      <div class="finding">
+        <div class="finding-dot dot-red"></div>
+        <div class="finding-text">
+          <strong>PayPal plugin 3 years out of date</strong>
+          Running v1.0.0 — current version is 4.0.3. Known vulnerabilities unpatched.
+          <div><span class="risk-badge badge-critical">Critical</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-dot dot-red"></div>
+        <div class="finding-text">
+          <strong>Database backup file publicly accessible</strong>
+          wp-config.phpold is readable by anyone with a browser.
+          <div><span class="risk-badge badge-critical">Critical</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-dot dot-amber"></div>
+        <div class="finding-text">
+          <strong>No DMARC record — email spoofing risk</strong>
+          Anyone can send email pretending to be your domain.
+          <div><span class="risk-badge badge-high">High</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-dot dot-amber"></div>
+        <div class="finding-text">
+          <strong>Admin usernames publicly exposed</strong>
+          WordPress REST API is revealing login names to the open web.
+          <div><span class="risk-badge badge-high">High</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-dot dot-yellow"></div>
+        <div class="finding-text">
+          <strong>4 of 5 security headers missing</strong>
+          Your site is not telling browsers how to protect your visitors.
+          <div><span class="risk-badge badge-medium">Medium</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="section-inner">
+    <div class="section-eyebrow">Why It Matters</div>
+    <h2>Small stores are the <em>most targeted</em></h2>
+    <p class="section-lead">Hackers don't just go after big companies. Automated bots scan thousands of WordPress sites every day looking for the exact vulnerabilities most small stores have.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>WooCommerce is a prime target</h3>
+        <p>WordPress powers 43% of the web. WooCommerce processes real payments. That combination makes your store valuable to criminals, even if you think you're too small to matter.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <h3>Breaches cost more than prevention</h3>
+        <p>A compromised store means lost customer trust, potential PCI fines, and weeks of cleanup. Most of the issues we find can be fixed in an afternoon — if you know about them.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Your customers trust you with their data</h3>
+        <p>Names, addresses, order history, sometimes payment information. When someone shops at your store they're trusting you. That trust deserves protection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIT -->
+<section class="audit" id="audit">
+  <div class="section-inner">
+    <div class="section-eyebrow">The Audit</div>
+    <h2>Six areas we examine, <em>every time</em></h2>
+    <p class="section-lead">Our automated scan checks the same things a sophisticated attacker would look at — before they do.</p>
+    <div class="audit-grid">
+      <div class="audit-item">
+        <div class="audit-number">01</div>
+        <h3>SSL &amp; Encryption</h3>
+        <p>Is your site properly encrypting customer data? We check certificate validity, configuration, and known weaknesses.</p>
+      </div>
+      <div class="audit-item">
+        <div class="audit-number">02</div>
+        <h3>Plugin Vulnerabilities</h3>
+        <p>We identify every plugin and theme version and cross-reference against known vulnerability databases. Outdated plugins are the #1 attack vector.</p>
+      </div>
+      <div class="audit-item">
+        <div class="audit-number">03</div>
+        <h3>Email Security</h3>
+        <p>SPF and DMARC records stop criminals from sending emails that look like they came from your business. Most small stores have neither.</p>
+      </div>
+      <div class="audit-item">
+        <div class="audit-number">04</div>
+        <h3>Security Headers</h3>
+        <p>HTTP headers tell browsers how to protect your visitors. Missing headers leave your customers exposed to certain types of attacks.</p>
+      </div>
+      <div class="audit-item">
+        <div class="audit-number">05</div>
+        <h3>Exposed Files &amp; Endpoints</h3>
+        <p>Configuration backups, login endpoints, and REST API settings that attackers actively probe for. We check before they do.</p>
+      </div>
+      <div class="audit-item">
+        <div class="audit-number">06</div>
+        <h3>Infrastructure &amp; Hosting</h3>
+        <p>Firewall presence, shared hosting risks, and Cloudflare coverage. Where your site lives affects how well it can be protected.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-inner">
+    <div class="section-eyebrow">The Process</div>
+    <h2 style="color: var(--cream);">Simple from your end. <em>Thorough</em> from ours.</h2>
+    <p class="section-lead">We handle the technical work. You get a clear report and a path forward.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-tag tag-free">Free</div>
+        <h3>We run your audit</h3>
+        <p>We scan your store externally — no login credentials needed, no software to install. You get a full PDF report showing every finding, its risk level, and what it means for your business in plain English.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-tag tag-paid">Paid</div>
+        <h3>We fix what we found</h3>
+        <p>If you'd like us to handle the remediation, we work through the findings from highest to lowest risk. You get a follow-up report confirming each issue is resolved. Priced per engagement, no surprises.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-tag tag-paid">Retainer</div>
+        <h3>We keep it that way</h3>
+        <p>Monthly maintenance means your plugins stay updated, new vulnerabilities get caught early, and you have someone to call when something looks wrong. Peace of mind for a flat monthly fee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-eyebrow">Services &amp; Pricing</div>
+    <h2>Clear work, <em>clear pricing</em></h2>
+    <p class="section-lead">No retainer required to start. Begin with the free audit, and decide from there.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Free Audit Report</h3>
+        <div class="service-price">No cost, no commitment</div>
+        <ul class="service-list">
+          <li>Full external security scan</li>
+          <li>PDF report with risk scoring</li>
+          <li>Plain English explanations</li>
+          <li>Prioritized remediation steps</li>
+          <li>No login access required</li>
+        </ul>
+      </div>
+      <div class="service-card featured">
+        <h3>Remediation</h3>
+        <div class="service-price">Quoted per engagement</div>
+        <ul class="service-list">
+          <li>Fix all critical and high findings</li>
+          <li>Plugin and theme updates</li>
+          <li>Security header configuration</li>
+          <li>Email authentication setup</li>
+          <li>Post-fix verification report</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <h3>Monthly Maintenance</h3>
+        <div class="service-price">Flat monthly retainer</div>
+        <ul class="service-list">
+          <li>Monthly plugin and core updates</li>
+          <li>Ongoing vulnerability monitoring</li>
+          <li>Priority response when issues arise</li>
+          <li>Monthly security summary report</li>
+          <li>Direct line to reach us anytime</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" id="trust">
+  <div class="section-inner">
+    <div class="trust-grid">
+      <div>
+        <div class="section-eyebrow">Why Vaulta Security</div>
+        <h2>A specialist, not a <em>generalist</em></h2>
+        <p class="section-lead" style="margin-bottom: 2rem;">We work exclusively with WordPress and WooCommerce stores. We're not an IT firm that does everything — which means we're very good at this one thing.</p>
+        <div class="trust-points">
+          <div class="trust-point">
+            <div class="trust-point-num">01</div>
+            <div>
+              <h4>Local to the DMV</h4>
+              <p>Based in the DC metro area. We work with businesses in Virginia, Maryland, and DC — and we understand the local business community.</p>
+            </div>
+          </div>
+          <div class="trust-point">
+            <div class="trust-point-num">02</div>
+            <div>
+              <h4>You talk to a person, not a ticket system</h4>
+              <p>Small business owners deserve real communication. When you have a question, you hear back from someone who knows your site.</p>
+            </div>
+          </div>
+          <div class="trust-point">
+            <div class="trust-point-num">03</div>
+            <div>
+              <h4>We explain everything we do</h4>
+              <p>No jargon, no condescension. Every finding, every fix — you'll understand what it is and why it matters.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="trust-right">
+        <div class="trust-right-label">By the numbers</div>
+        <div class="stat-row">
+          <span class="stat-label">Avg. critical findings per audit</span>
+          <span class="stat-val">3.2</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Stores with exposed plugin versions</span>
+          <span class="stat-val">91%</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Stores missing DMARC records</span>
+          <span class="stat-val">78%</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Stores with no WAF protection</span>
+          <span class="stat-val">84%</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Avg. outdated plugins per site</span>
+          <span class="stat-val">6.7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Ready to see what's exposed?</h2>
+  <p>We'll run a free audit on your store and send you a full report. No sales pressure. If the findings are serious, you'll know — and you can decide what to do from there.</p>
+  <a href="mailto:hello@vaultasecurity.com" class="btn-dark">Request Your Free Audit → hello@vaultasecurity.com</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Vaulta <span>Security</span></a>
+  <p>WordPress &amp; WooCommerce security for small businesses · DMV Area</p>
+  <p>© 2025 Vaulta Security · <a href="mailto:hello@vaultasecurity.com">hello@vaultasecurity.com</a></p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+name = "vaulta-security"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[assets]
+directory = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "blog"
+database_id = "3a15c1d6-001f-4a52-bc61-b5a09299400f"

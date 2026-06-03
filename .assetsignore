@@ -1,0 +1,6 @@
+worker.js
+wrangler.toml
+.assetsignore
+package.json
+package-lock.json
+node_modules
